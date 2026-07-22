@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Jupyter and Desktop sessions — Hammrly</title>
+  <meta name="description" content="Hammrly interactive sessions — run notebooks and remote desktops as first-class interactive Kubernetes Jobs.">
+  <link rel="canonical" href="https://kawfee.ca/hammrly/features/interactive-sessions/">
+  <link rel="icon" href="../../static/images/hammrly-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b1220;
+      --text: #e8eef8;
+      --muted: #9aacc6;
+      --orange: #f07a1a;
+      --orange-hot: #ff9a3c;
+      --line: rgba(148, 178, 220, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Source Sans 3", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -5%, rgba(240, 122, 26, 0.16), transparent 55%),
+        linear-gradient(180deg, #07101d, var(--ink));
+      padding: 2rem;
+    }
+    .wrap { width: min(100%, 40rem); margin-inline: auto; padding-top: 3rem; }
+    a.back {
+      display: inline-block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    a.back:hover { color: var(--orange-hot); }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, var(--orange-hot), #fff 75%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../../">← Hammrly</a>
+    <h1>Interactive Jupyter and Desktop sessions</h1>
+  </main>
+</body>
+</html>

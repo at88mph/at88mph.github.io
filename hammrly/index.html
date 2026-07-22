@@ -117,32 +117,44 @@
     }
 
     .features {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem 0.65rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 1.75rem;
       max-width: 44rem;
-      margin-top: 0.75rem;
+      width: 100%;
+      margin-top: 1rem;
+      text-align: left;
       animation: float-in 0.9s var(--ease) 0.24s both;
     }
 
-    .features li {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text);
-      padding: 0.4rem 0.85rem;
-      border: 1px solid var(--line);
-      background: rgba(23, 37, 60, 0.55);
-      backdrop-filter: blur(6px);
-      border-radius: 0.35rem;
-      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+    .features dt {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
-    .features li:hover {
-      border-color: rgba(240, 122, 26, 0.55);
+    .features dt a {
       color: var(--orange-hot);
-      transform: translateY(-2px);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .features dt a:hover {
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .features dd {
+      margin: 0.25rem 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 560px) {
+      .features { grid-template-columns: 1fr; }
     }
 
     /* —— Sections —— */
@@ -596,16 +608,40 @@
     >
     <h1>Hammrly</h1>
     <p class="tagline">An open-source control plane for secure, multi-tenant Kubernetes Jobs.</p>
-    <ul class="features">
-      <li>Web UI</li>
-      <li>REST API</li>
-      <li>Kueue integration</li>
-      <li>Interactive Jupyter and Desktop sessions</li>
-      <li>GPU-aware scheduling</li>
-      <li>Resource governance</li>
-      <li>Authentication</li>
-      <li>Fair sharing</li>
-    </ul>
+    <dl class="features">
+      <div>
+        <dt><a href="features/web-ui/">Web UI</a></dt>
+        <dd>Browse sessions, launch workloads, and open ready jobs from a browser portal.</dd>
+      </div>
+      <div>
+        <dt><a href="features/rest-api/">REST API</a></dt>
+        <dd>Submit and query jobs over HTTP with a clear OpenAPI contract.</dd>
+      </div>
+      <div>
+        <dt><a href="features/kueue-integration/">Kueue integration</a></dt>
+        <dd>Hand off admitted workloads to Kueue for cluster-native queueing and admission.</dd>
+      </div>
+      <div>
+        <dt><a href="features/interactive-sessions/">Interactive Jupyter and Desktop sessions</a></dt>
+        <dd>Run notebooks and remote desktops as first-class interactive Kubernetes Jobs.</dd>
+      </div>
+      <div>
+        <dt><a href="features/gpu-aware-scheduling/">GPU-aware scheduling</a></dt>
+        <dd>Request and place GPU capacity alongside CPU and memory for accelerated work.</dd>
+      </div>
+      <div>
+        <dt><a href="features/resource-governance/">Resource governance</a></dt>
+        <dd>Bound what tenants can consume so shared clusters stay predictable.</dd>
+      </div>
+      <div>
+        <dt><a href="features/authentication/">Authentication</a></dt>
+        <dd>Protect the control plane with JWT and production-ready OIDC login.</dd>
+      </div>
+      <div>
+        <dt><a href="features/fair-sharing/">Fair sharing</a></dt>
+        <dd>Share cluster capacity across tenants without starving anyone’s work.</dd>
+      </div>
+    </dl>
   </header>
 
   <main>
