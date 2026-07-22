@@ -92,10 +92,10 @@
       <p class="section-label">Architecture</p>
       <h2 id="arch-heading">Submit once. Orchestrate everywhere.</h2>
       <p class="lede">
-        Clients hit a JWT-secured gateway. Workloads travel over Redis Streams to an orchestrator that persists lifecycle state and optionally submits Kubernetes Jobs through Kueue.
+        Clients hit a JWT-secured gateway. Workloads travel over a fast in-memory database to an orchestrator that persists lifecycle state and optionally submits Kubernetes Jobs through Kueue.
       </p>
 
-      <div class="arch" role="img" aria-label="Architecture flow: Client UI to Gateway to Redis Stream to Orchestrator to Kubernetes, with Query API reading from PostgreSQL">
+      <div class="arch" role="img" aria-label="Architecture flow: Client UI to Gateway to a fast in-memory database to Orchestrator to Kubernetes, with Query API reading from PostgreSQL">
         <div class="arch-flow">
           <div class="arch-node">
             <strong>Client UI</strong>
@@ -106,8 +106,8 @@
             <span>Auth · validate · accept</span>
           </div>
           <div class="arch-node">
-            <strong>Redis Stream</strong>
-            <span>Durable handoff</span>
+            <strong>In-memory database</strong>
+            <span>Quick, durable handoff</span>
           </div>
           <div class="arch-node accent">
             <strong>Orchestrator</strong>
