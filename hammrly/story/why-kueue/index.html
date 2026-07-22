@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Kueue? — Hammrly</title>
+  <meta name="description" content="Why Hammrly builds on Kueue for Kubernetes Job admission and fair sharing instead of inventing another queueing layer.">
+  <link rel="canonical" href="https://kawfee.ca/hammrly/story/why-kueue/">
+  <link rel="icon" href="../../static/images/hammrly-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/css/story.css">
+</head>
+<body class="doc-page">
+  <main class="wrap wrap--narrow">
+    <a class="back" href="../">← The Hammrly story</a>
+    <h1>Why Kueue?</h1>
+    <p class="deck">Hammrly deliberately does not reinvent cluster admission. Kueue is the batch scheduling layer; Hammrly is the tenant control plane above it.</p>
+
+    <article class="prose">
+      <h2>The separation of concerns</h2>
+      <p>
+        Multi-tenant platforms fail in two different places. One is <strong>who may ask for work</strong>
+        and how that request is validated, recorded, and observed. The other is <strong>when the cluster
+        can accept that work</strong> given quotas, queues, and scarce accelerators.
+      </p>
+      <p>
+        Kueue addresses the second problem as a Kubernetes-native job queueing and admission controller.
+        Building a private half-version of that inside an application control plane is a common way to
+        create a second source of truth for capacity—and then lose to production edge cases.
+      </p>
+
+      <h2>What Hammrly owns instead</h2>
+      <ul>
+        <li>Authenticated submission (gateway) and read models (query API).</li>
+        <li>Durable handoff and orchestration around submission lifecycle.</li>
+        <li>Interactive session kinds and access URLs once workloads are ready.</li>
+        <li>A Web UI on the same contracts tenants and automation already use.</li>
+      </ul>
+      <p>
+        When Kubernetes execution is enabled, Hammrly can submit Jobs intended for Kueue to admit.
+        Fair sharing and GPU-aware placement stay in the scheduling/admission layer that is designed for them.
+      </p>
+
+      <h2>Why this matters to evaluators</h2>
+      <p>
+        If you already standardized on Kueue, Hammrly is additive: a product and API surface for tenants.
+        If you do not want Kueue, Hammrly’s local Compose path still lets you explore submission and
+        lifecycle without pretending a toy queue is a cluster scheduler.
+      </p>
+      <div class="callout">
+        <p>Hammrly’s bet: do not compete with Kueue—stand on it, and make the front door safe.</p>
+      </div>
+    </article>
+
+    <nav class="story-nav" aria-label="Related story pages">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="../">The Hammrly story</a><span>Problem domain and positioning.</span></li>
+        <li><a href="../why-not-kubectl/">Why not kubectl?</a><span>CLI ops vs tenant self-service.</span></li>
+        <li><a href="../why-not-argo-workflows/">Why not Argo Workflows?</a><span>Workflows vs job control plane.</span></li>
+        <li><a href="../why-not-jupyterhub/">Why not JupyterHub?</a><span>Notebooks vs broader session and batch Jobs.</span></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>

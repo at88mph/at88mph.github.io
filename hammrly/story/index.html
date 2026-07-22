@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Hammrly story — Hammrly</title>
+  <meta name="description" content="The problem domain Hammrly solves: secure, multi-tenant job and session submission on shared Kubernetes clusters with Kueue.">
+  <link rel="canonical" href="https://kawfee.ca/hammrly/story/">
+  <link rel="icon" href="../static/images/hammrly-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/css/story.css">
+</head>
+<body class="doc-page">
+  <main class="wrap wrap--narrow">
+    <a class="back" href="../">← Hammrly</a>
+    <h1>The Hammrly story</h1>
+    <p class="deck">Shared clusters are powerful and fragile. Hammrly exists for the gap between “we have Kubernetes” and “tenants can safely run work on it.”</p>
+
+    <article class="prose">
+      <h2>The domain</h2>
+      <p>
+        Research and platform teams increasingly share one cluster among many groups. GPUs are scarce.
+        Workloads are mixed: short interactive notebooks and desktops, longer batch campaigns, and
+        everything in between. Operators need admission control and fair sharing. Users need something
+        that feels like a product—not a pile of manifests and tribal knowledge.
+      </p>
+      <p>
+        Kubernetes already runs the compute. <strong>Kueue</strong> already understands queues, quotas,
+        and admitting Jobs when capacity exists. What is usually missing is the <strong>control plane
+        in front of that</strong>: authenticated HTTP submission, a durable handoff into the system,
+        lifecycle visibility, and first-class interactive sessions—without handing every user
+        <code>kubectl</code> and a ServiceAccount that can reshape the cluster.
+      </p>
+
+      <h2>What Hammrly is (and isn’t)</h2>
+      <p>
+        Hammrly is an open-source control plane for <strong>secure, multi-tenant Kubernetes Jobs</strong>.
+        Clients authenticate, submit workloads through a gateway, and poll a query API for status.
+        An orchestrator persists lifecycle state and can submit Jobs into the cluster for Kueue to admit.
+        A Web UI sits on the same contracts so humans and machines share one path.
+      </p>
+      <p>
+        It is not a general-purpose workflow engine, not a replacement for cluster administration, and
+        not “Kubernetes, but friendlier YAML.” If your problem is DAG orchestration, notebook-only
+        multi-user hosting, or one trusted operator applying Jobs by hand, other tools already fit better.
+        Hammrly is for platforms that need <strong>tenant self-service on governed capacity</strong>.
+      </p>
+
+      <h2>The story in one sentence</h2>
+      <div class="callout">
+        <p>Give tenants a safe front door to submit Jobs and interactive sessions; let Kueue decide when the cluster can take the work.</p>
+      </div>
+
+      <h2>Evaluate before you install</h2>
+      <p>
+        Most people comparing options are not asking “is Kubernetes good?” They are asking whether they
+        already solved this with kubectl scripts, Argo, or JupyterHub. Those are fair questions—and the
+        honest answer is often “use those, unless you need this layer.”
+      </p>
+    </article>
+
+    <nav class="story-nav" aria-label="Related story pages">
+      <h2>Common questions</h2>
+      <ul>
+        <li>
+          <a href="why-not-kubectl/">Why not kubectl?</a>
+          <span>When the CLI is enough—and when it becomes the wrong product surface.</span>
+        </li>
+        <li>
+          <a href="why-not-argo-workflows/">Why not Argo Workflows?</a>
+          <span>Workflows vs a multi-tenant job and session control plane.</span>
+        </li>
+        <li>
+          <a href="why-not-jupyterhub/">Why not JupyterHub?</a>
+          <span>Notebook hosting vs Jobs, desktops, and fair-shared batch capacity.</span>
+        </li>
+        <li>
+          <a href="why-kueue/">Why Kueue?</a>
+          <span>Why Hammrly sits above admission instead of reinventing it.</span>
+        </li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>

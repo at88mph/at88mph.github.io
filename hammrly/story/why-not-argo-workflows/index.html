@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why not Argo Workflows? — Hammrly</title>
+  <meta name="description" content="How Hammrly differs from Argo Workflows: multi-tenant job and session control plane vs DAG workflow orchestration.">
+  <link rel="canonical" href="https://kawfee.ca/hammrly/story/why-not-argo-workflows/">
+  <link rel="icon" href="../../static/images/hammrly-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/css/story.css">
+</head>
+<body class="doc-page">
+  <main class="wrap wrap--narrow">
+    <a class="back" href="../">← The Hammrly story</a>
+    <h1>Why not Argo Workflows?</h1>
+    <p class="deck">Argo Workflows is excellent at what it does. Hammrly is aimed at a different layer of the stack.</p>
+
+    <article class="prose">
+      <h2>Use Argo Workflows when…</h2>
+      <ul>
+        <li>Your unit of work is a <strong>DAG</strong>: steps, fan-out, retries, artifacts between stages.</li>
+        <li>You are building CI/CD, ML pipelines, or data workflows that need workflow-native semantics.</li>
+        <li>Teams author workflows as first-class objects and operate them as workflow engineers.</li>
+      </ul>
+      <p>
+        If that is your problem, Argo (or a similar workflow engine) is the honest default. Hammrly does
+        not try to replace step graphs, workflow templates, or pipeline UX.
+      </p>
+
+      <h2>Where the overlap confuses people</h2>
+      <p>
+        Both systems eventually run containers on Kubernetes. From a distance that looks identical.
+        Up close, Argo’s product is <strong>orchestrating multi-step workflows</strong>. Hammrly’s product
+        is <strong>authenticated multi-tenant submission and lifecycle</strong> for Jobs and interactive
+        sessions, with handoff into Kueue for admission and fair sharing.
+      </p>
+      <p>
+        You can run Argo <em>and</em> need a tenant front door. You can also run Hammrly without ever
+        needing DAG semantics. Treating them as substitutes usually means one of the problems is
+        underspecified.
+      </p>
+
+      <h2>Choose Hammrly-shaped tooling when…</h2>
+      <ul>
+        <li>Tenants submit discrete Jobs or sessions through HTTP with platform-issued identity.</li>
+        <li>Queueing and quotas are Kueue’s job; you do not want to reinvent admission inside a workflow UI.</li>
+        <li>Interactive notebooks/desktops and headless campaigns should share one control plane contract.</li>
+      </ul>
+      <div class="callout">
+        <p>Argo answers “how do these steps run in order?” Hammrly answers “who may submit work, and how does it enter a fairly shared cluster?”</p>
+      </div>
+    </article>
+
+    <nav class="story-nav" aria-label="Related story pages">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="../">The Hammrly story</a><span>Problem domain and positioning.</span></li>
+        <li><a href="../why-not-kubectl/">Why not kubectl?</a><span>CLI ops vs tenant self-service.</span></li>
+        <li><a href="../why-not-jupyterhub/">Why not JupyterHub?</a><span>Notebooks vs broader session and batch Jobs.</span></li>
+        <li><a href="../why-kueue/">Why Kueue?</a><span>Admission belongs below Hammrly.</span></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>

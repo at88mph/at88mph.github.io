@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why not kubectl? — Hammrly</title>
+  <meta name="description" content="When kubectl is the right tool for Kubernetes Jobs—and when a multi-tenant control plane like Hammrly is a better fit.">
+  <link rel="canonical" href="https://kawfee.ca/hammrly/story/why-not-kubectl/">
+  <link rel="icon" href="../../static/images/hammrly-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/css/story.css">
+</head>
+<body class="doc-page">
+  <main class="wrap wrap--narrow">
+    <a class="back" href="../">← The Hammrly story</a>
+    <h1>Why not kubectl?</h1>
+    <p class="deck">Often you <em>should</em> use kubectl. Hammrly is not arguing otherwise—it is arguing that kubectl is a poor multi-tenant product.</p>
+
+    <article class="prose">
+      <h2>Use kubectl when…</h2>
+      <ul>
+        <li>A small set of operators owns submission and debugging.</li>
+        <li>Users are comfortable with kubeconfig, RBAC, and Job manifests.</li>
+        <li>You do not need a shared HTTP API, portal, or tenant-facing lifecycle UI.</li>
+        <li>Policy can live entirely in cluster RBAC and admission webhooks you already trust.</li>
+      </ul>
+      <p>
+        In that world, kubectl (and GitOps applying the same objects) is simpler than introducing another
+        control plane. Adding Hammrly would be ceremony.
+      </p>
+
+      <h2>kubectl stops being enough when…</h2>
+      <ul>
+        <li>Many tenants need to submit work without receiving broad cluster credentials.</li>
+        <li>You want a stable <strong>application API</strong> (JWT, OpenAPI, status URLs)—not “here is a YAML template.”</li>
+        <li>Interactive sessions and batch Jobs should share one authenticated path and one audit-friendly lifecycle.</li>
+        <li>Fair sharing and queueing belong in Kueue, but humans still need a front door that does not require kube APIs.</li>
+      </ul>
+      <p>
+        Giving every researcher a kubeconfig that can create Jobs is operationally expensive: credential
+        sprawl, accidental privilege, and a support surface that is the Kubernetes API itself. That is a
+        platform problem, not a missing alias for <code>kubectl apply</code>.
+      </p>
+
+      <h2>How Hammrly relates</h2>
+      <p>
+        Hammrly keeps kubectl where it belongs—with operators—while tenants talk to a gateway and query
+        API. The cluster still runs Jobs; users do not need to speak Kubernetes to request capacity.
+      </p>
+      <div class="callout">
+        <p>kubectl is the right screwdriver. It is the wrong self-service desk.</p>
+      </div>
+    </article>
+
+    <nav class="story-nav" aria-label="Related story pages">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="../">The Hammrly story</a><span>Problem domain and positioning.</span></li>
+        <li><a href="../why-not-argo-workflows/">Why not Argo Workflows?</a><span>Workflows vs job control plane.</span></li>
+        <li><a href="../why-not-jupyterhub/">Why not JupyterHub?</a><span>Notebooks vs broader session and batch Jobs.</span></li>
+        <li><a href="../why-kueue/">Why Kueue?</a><span>Admission belongs below Hammrly.</span></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>

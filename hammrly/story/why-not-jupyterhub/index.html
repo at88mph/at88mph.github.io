@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why not JupyterHub? — Hammrly</title>
+  <meta name="description" content="When JupyterHub is the right multi-user notebook platform—and when Hammrly’s job and session control plane is a better fit.">
+  <link rel="canonical" href="https://kawfee.ca/hammrly/story/why-not-jupyterhub/">
+  <link rel="icon" href="../../static/images/hammrly-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../static/css/story.css">
+</head>
+<body class="doc-page">
+  <main class="wrap wrap--narrow">
+    <a class="back" href="../">← The Hammrly story</a>
+    <h1>Why not JupyterHub?</h1>
+    <p class="deck">JupyterHub is a mature answer for multi-user notebooks. Hammrly only wins when notebooks are not the whole problem.</p>
+
+    <article class="prose">
+      <h2>Use JupyterHub when…</h2>
+      <ul>
+        <li>The primary workload is <strong>hosted notebooks</strong> for many users.</li>
+        <li>You want Hub’s spawners, auth integrations, and notebook-centric admin model.</li>
+        <li>Batch Jobs, desktop sessions, and Kueue-governed campaigns are out of scope—or handled elsewhere.</li>
+      </ul>
+      <p>
+        Fighting JupyterHub to become a general job control plane is usually worse than running Hub for
+        notebooks and something else for the rest. Hub is allowed to be specialized.
+      </p>
+
+      <h2>The gap Hammrly targets</h2>
+      <p>
+        Platforms often need <strong>one tenant-facing control plane</strong> for more than notebooks:
+        interactive Jupyter <em>and</em> remote desktops, plus headless campaigns, all as Kubernetes Jobs
+        subject to the same authentication, governance, and fair-sharing story.
+      </p>
+      <p>
+        That is a different product shape: submit and observe Jobs through gateway/query APIs, open
+        sessions when they become ready, and lean on Kueue for admission instead of inventing a second
+        queueing universe beside Hub.
+      </p>
+
+      <h2>They are not mutually exclusive</h2>
+      <p>
+        Some organizations will keep JupyterHub for classroom-style notebook hosting and use Hammrly
+        for governed cluster Jobs. Others will standardize on Hammrly sessions and skip Hub. The mistake
+        is pretending one UI checkbox replaces the other’s domain.
+      </p>
+      <div class="callout">
+        <p>If your world is “many users, mostly notebooks,” start with JupyterHub. If your world is “many tenants, Jobs and sessions on shared GPUs,” evaluate Hammrly.</p>
+      </div>
+    </article>
+
+    <nav class="story-nav" aria-label="Related story pages">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="../">The Hammrly story</a><span>Problem domain and positioning.</span></li>
+        <li><a href="../why-not-kubectl/">Why not kubectl?</a><span>CLI ops vs tenant self-service.</span></li>
+        <li><a href="../why-not-argo-workflows/">Why not Argo Workflows?</a><span>Workflows vs job control plane.</span></li>
+        <li><a href="../why-kueue/">Why Kueue?</a><span>Admission belongs below Hammrly.</span></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>

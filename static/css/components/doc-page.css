@@ -1,13 +1,14 @@
-/* Feature detail pages */
-.feature-page {
+/* Shared interior document pages (features, story, comparisons) */
+.doc-page {
   padding: 2rem;
 }
 
-.feature-page .wrap {
+.doc-page .wrap {
   padding-top: 3rem;
+  padding-bottom: 4rem;
 }
 
-.feature-page .back {
+.doc-page .back {
   display: inline-block;
   color: var(--muted);
   text-decoration: none;
@@ -15,11 +16,11 @@
   margin-bottom: 1.5rem;
 }
 
-.feature-page .back:hover {
+.doc-page .back:hover {
   color: var(--orange-hot);
 }
 
-.feature-page h1 {
+.doc-page h1 {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 5vw, 2.4rem);
   font-weight: 700;
@@ -31,6 +32,9 @@
   margin-bottom: 0.75rem;
 }
 
-.feature-page p {
+.doc-page .deck {
+  font-size: 1.1rem;
   color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 38rem;
 }
