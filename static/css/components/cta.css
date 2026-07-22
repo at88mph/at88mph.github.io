@@ -1,0 +1,14 @@
+/* Get-started CTA block */
+.cta {
+  text-align: center;
+  padding-bottom: 5rem;
+}
+
+.cta h2 {
+  margin-bottom: 0.65rem;
+}
+
+.cta p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}

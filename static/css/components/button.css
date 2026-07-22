@@ -1,0 +1,39 @@
+/* Primary call-to-action button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--ink-btn);
+  background: linear-gradient(180deg, var(--orange-hot), var(--orange));
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.45rem;
+  border: 0;
+  box-shadow: 0 10px 30px rgba(240, 122, 26, 0.28);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(240, 122, 26, 0.4);
+}
+
+.btn--compact {
+  font-size: 0.95rem;
+  padding: 0.75rem 1.25rem;
+  box-shadow: none;
+}
+
+.btn--compact:hover {
+  filter: brightness(1.06);
+  box-shadow: none;
+}
+
+.btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
